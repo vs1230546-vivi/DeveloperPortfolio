@@ -1,0 +1,41 @@
+user
+$ 
+ls -la ~
+total 0
+drwx------ 4 1054 1054  80 Dec  2 17:28 .
+drwx------ 3 1054 1054 100 Dec  2 17:28 ..
+drwx------ 2 1054 1054  40 Dec  2 17:28 .cache
+drwx------ 2 1054 1054  40 Dec  2 17:28 .tmp
+
+
+
+user
+$ 
+ps aux | head -10
+PID   USER     TIME  COMMAND
+    1 root      0:22 /usr/bin/tini -- /bin/sh -c export WARM_TOOLCHAIN=1;     if [ "$LANGUAGE" = "go" ] || [ "$LANGUAGE" = "dart" ] || [ "$LANGUAGE" = "cpp" ] || [ "$LANGUAGE" = "swift" ]; then       exec gunicorn --bind :$PORT --workers 1 --threads 3 --timeout 0 main:app;     else       exec gunicorn --bind :$PORT --workers 1 --threads 4 --timeout 0 main:app;     fi
+   11 root      0:42 {gunicorn} /usr/local/bin/python3.14 /usr/local/bin/gunicorn --bind :8080 --workers 1 --threads 4 --timeout 0 main:app
+   12 root      1h07 {gunicorn} /usr/local/bin/python3.14 /usr/local/bin/gunicorn --bind :8080 --workers 1 --threads 4 --timeout 0 main:app
+   15 root      0:00 /usr/local/bin/python3.14 -c from multiprocessing.resource_tracker import main;main(17)
+894668 1050      0:00 /usr/local/bin/python3.14 -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=18, pipe_handle=56) --multiprocessing-fork
+949678 1061      0:00 /usr/local/bin/python3.14 -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=18, pipe_handle=42) --multiprocessing-fork
+952030 1054      0:00 /usr/local/bin/python3.14 -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=18, pipe_handle=26) --multiprocessing-fork
+953053 1061      0:00 sh -c if [ -f "/tmp/user/.cr_vars" ]; then . "/tmp/user/.cr_vars"; fi 2>/dev/null ; if [ -f "/tmp/user/.cr_env" ]; then . "/tmp/user/.cr_env"; fi 2>/dev/null ; ps aux | head -10 __cr_rc__=$? ; (unset PWD OLDPWD SHLVL; export -p > "/tmp/user/.cr_env.tmp" && command sh -n "/tmp/user/.cr_env.tmp" && command mv -f "/tmp/user/.cr_env.tmp" "/tmp/user/.cr_env"; set +eux; unset IFS; for __cr_v__ in $(set | LC_ALL=C command sed -n 's/^\([A-Za-z_][A-Za-z0-9_]*\)=.*/\1/p'); do case "$__cr_v__" in PWD|OLDPWD|SHLVL|PPID|IFS|OPTIND|OPTARG|LINENO|PS1|PS2|PS4|RANDOM|SECONDS|_|UID|EUID|GROUPS|SHELLOPTS|BASHOPTS|BASHPID|FUNCNAME|BASH*|__cr_*) continue ;; esac; eval "[ \"\${$__cr_v__+x}\" = x ]" || continue; eval "__cr_val__=\"\${$__cr_v__}\""; case $__cr_val__ in *\'*) __cr_r__=$(command printf '%sX' "$__cr_val__" | LC_ALL=C command sed "s/'/'\\\\''/g"); __cr_r__=${__cr_r__%X} ;; *) __cr_r__=$__cr_val__ ;; esac; command printf "%s='%s'\n" "$__cr_v__" "$__cr_r__"; done > "/tmp/user/.cr_vars.tmp" && command sh -n "/tmp/user/.cr_vars.tmp" && command mv -f "/tmp/anon_0SEBQEL0MK9NI1GSDGS5659209GMI4M8STDO09C6KIINSZBIOA_e106cb75-fc69-4178-9eba-a1535ff96
+953054 1061      0:00 ps aux
+
+
+
+user
+$ 
+df -h
+df: no file systems processed
+
+
+
+
+user
+$ 
+free -h
+              total        used        free      shared  buff/cache   available
+Mem:           3.8G      330.8M        3.2G        2.7M      257.9M        3.3G
+Swap:             0           0           0
