@@ -1,0 +1,28 @@
+==========================================
+       SYSTEM INFORMATION REPORT
+==========================================
+Author: Vipul Sharma
+Roll Number: 2601730214
+Date: Thu Dec  3 07:40:32 IST 2026
+
+----------- CPU INFORMATION -------------
+CPU Model: AMD Ryzen 7 155 w/ Radeon 740M Graphics        
+Number of Cores: 6
+
+----------- MEMORY INFORMATION ----------
+Total Memory: 15.26 GB
+Used Memory: 11.09 GB
+
+----------- TOP 3 PROCESSES -------------
+
+   Id ProcessName        CPU
+   -- -----------        ---
+21144 chrome       699.28125
+19692 chrome      691.953125
+11548 chrome       499.15625
+
+
+
+==========================================
+Report generated successfully.
+==========================================

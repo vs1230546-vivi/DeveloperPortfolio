@@ -9,28 +9,41 @@ echo "=========================================="
 echo "       SYSTEM INFORMATION REPORT"
 echo "=========================================="
 
-echo "Name: Vipul Sharma"
+echo "Author: Vipul Sharma"
 echo "Roll Number: 2601730214"
 echo "Date: $(date)"
-echo "------------------------------------------"
 
-echo "CPU INFORMATION"
-CPU_MODEL=$(awk -F: '/model name/ {gsub(/^ +/, "", $2); print $2; exit}' /proc/cpuinfo)
-CPU_CORES=$(nproc)
+echo ""
+echo "----------- CPU INFORMATION -------------"
 
-echo "CPU Model: $CPU_MODEL"
-echo "Number of Cores: $CPU_CORES"
+powershell.exe -NoProfile -Command '
+$cpu = Get-CimInstance Win32_Processor | Select-Object -First 1
+"CPU Model: $($cpu.Name)"
+"Number of Cores: $($cpu.NumberOfCores)"
+'
 
-echo "------------------------------------------"
-echo "MEMORY INFORMATION"
+echo ""
+echo "----------- MEMORY INFORMATION ----------"
 
-free -h | awk '/^Mem:/ {print "Total Memory: " $2 "\nUsed Memory: " $3}'
+powershell.exe -NoProfile -Command '
+$os = Get-CimInstance Win32_OperatingSystem
+$total = [math]::Round($os.TotalVisibleMemorySize / 1MB, 2)
+$free = [math]::Round($os.FreePhysicalMemory / 1MB, 2)
+"Total Memory: $total GB"
+"Used Memory: $([math]::Round($total-$free,2)) GB"
+'
 
-echo "------------------------------------------"
-echo "TOP 3 PROCESSES BY CPU USAGE"
+echo ""
+echo "----------- TOP 3 PROCESSES -------------"
 
-ps aux --sort=-%cpu | head -n 4
+powershell.exe -NoProfile -Command '
+Get-Process |
+Sort-Object CPU -Descending |
+Select-Object -First 3 Id, ProcessName, CPU |
+Format-Table -AutoSize
+'
 
-echo "------------------------------------------"
+echo ""
+echo "=========================================="
 echo "Report generated successfully."
 echo "=========================================="
